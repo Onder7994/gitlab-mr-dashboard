@@ -1,0 +1,36 @@
+# Git
+.git
+.gitignore
+.gitattributes
+
+# Node
+node_modules
+npm-debug.log*
+
+# Next.js
+.next
+out
+
+.env
+.env.*
+!.env.example
+
+# Dev / IDE
+.vscode
+.idea
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Tests
+__tests__
+*.test.ts
+*.spec.ts
+coverage
+
+# Misc
+README.md
+CHANGELOG.md
+docker-compose*.yml
+Dockerfile*

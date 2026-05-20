@@ -1,0 +1,217 @@
+.container {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+}
+
+.toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    flex-wrap: wrap;
+}
+
+.filters {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    flex-wrap: wrap;
+}
+
+.filterBtn {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-md);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--color-text-muted);
+    border: 1px solid var(--color-border);
+    background: var(--color-surface);
+    transition: background var(--transition), color var(--transition),
+    border-color var(--transition);
+}
+.filterBtn:hover {
+    background: var(--color-surface-offset);
+    color: var(--color-text);
+}
+.filterBtn.active {
+    background: var(--color-primary-subtle);
+    color: var(--color-primary);
+    border-color: oklch(from var(--color-primary) l c h / 0.3);
+}
+
+.filterCount {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.searchWrap {
+    position: relative;
+    flex: 1;
+    max-width: 320px;
+}
+
+.searchIcon {
+    position: absolute;
+    left: var(--space-3);
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--color-text-faint);
+    width: 15px;
+    height: 15px;
+    pointer-events: none;
+}
+
+.searchInput {
+    width: 100%;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: var(--space-2) var(--space-3) var(--space-2) calc(var(--space-3) + 15px + var(--space-2));
+    font-size: var(--text-sm);
+    color: var(--color-text);
+    outline: none;
+    transition: border-color var(--transition), box-shadow var(--transition);
+}
+.searchInput:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px oklch(from var(--color-primary) l c h / 0.12);
+}
+.searchInput::placeholder {
+    color: var(--color-text-faint);
+}
+
+.meta {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+}
+
+.count {
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+}
+
+.liveIndicator {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--text-xs);
+    color: var(--color-text-faint);
+}
+
+.liveDot {
+    width: 6px;
+    height: 6px;
+    border-radius: var(--radius-full);
+    background: var(--color-success);
+    animation: pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50%       { opacity: 0.35; transform: scale(0.85); }
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(360px, 100%), 1fr));
+    gap: var(--space-4);
+}
+
+.emptyState {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: var(--space-20) var(--space-8);
+    color: var(--color-text-muted);
+    gap: var(--space-3);
+}
+
+.emptyTitle {
+    font-size: var(--text-lg);
+    font-weight: 600;
+    color: var(--color-text);
+}
+
+.emptyText {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    max-width: 38ch;
+    line-height: 1.6;
+}
+
+.skeletonGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(360px, 100%), 1fr));
+    gap: var(--space-4);
+}
+
+.skeletonCard {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-5);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+}
+
+.skeletonRow {
+    display: flex;
+    gap: var(--space-3);
+    align-items: flex-start;
+}
+
+.skeletonAvatar {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-full);
+    flex-shrink: 0;
+}
+
+.skeletonLines {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+.skeletonLine {
+    height: 13px;
+    border-radius: var(--radius-sm);
+}
+
+.skeletonBranch {
+    height: 12px;
+    width: 55%;
+    border-radius: var(--radius-sm);
+}
+
+.skeletonFooter {
+    height: 12px;
+    width: 35%;
+    border-radius: var(--radius-sm);
+}
+
+@media (max-width: 600px) {
+    .toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .searchWrap {
+        max-width: 100%;
+    }
+
+    .filters {
+        overflow-x: auto;
+        padding-bottom: var(--space-1);
+        flex-wrap: nowrap;
+    }
+}
